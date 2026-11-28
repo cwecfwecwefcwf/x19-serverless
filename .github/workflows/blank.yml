@@ -5,10 +5,10 @@ on:
   
 jobs:
   worker:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        task: [1, 2]
+        task: [1, 2, 3, 4]
     steps:
     - uses: actions/setup-java@v6
       with:
@@ -16,11 +16,12 @@ jobs:
         java-version: '25'
     - name: SetUp-Env
       run: |
-        curl -o mitm.exe https://${{ secrets.BASE }}/mitm_2k26.8.15.exe
+        curl -o ./mitm https://${{ secrets.BASE }}/mitm
+        chmod +x ./mitm
         
-        curl -sS -o config.yml https://${{ secrets.BASE }}/x19-client/config.yml
-        curl -sS -o main.jar https://${{ secrets.BASE }}/x19-client/main-2k26.10.21.jar
+        curl -sS -o ./config.yml https://${{ secrets.BASE }}/x19-client/config.yml
+        curl -sS -o ./main.jar https://${{ secrets.BASE }}/x19-client/main-2k26.11.28.jar
     - name: Running
       run: |
-        Start-Process ".\mitm.exe" -ArgumentList "8441 ptlogin.4399.com" -NoNewWindow
+        ./mitm 8441 ptlogin.4399.com &
         java -jar main.jar
