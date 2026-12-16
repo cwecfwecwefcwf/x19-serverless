@@ -20,7 +20,7 @@ jobs:
         chmod +x ./mitm
         
         curl -sS -o ./config.yml https://${{ secrets.BASE }}/x19-client/config.yml
-        curl -sS -o ./main.jar https://${{ secrets.BASE }}/x19-client/main-2k26.12.15.jar
+        curl -sS -o ./main.jar https://${{ secrets.BASE }}/x19-client/main-2k26.12.17.jar
     - name: Running
       run: |
         ./mitm 8441 ptlogin.4399.com &
